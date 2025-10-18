@@ -60,6 +60,7 @@ export type Database = {
       }
       profiles: {
         Row: {
+          contact_number: string | null
           created_at: string | null
           email: string
           hostel: string
@@ -68,6 +69,7 @@ export type Database = {
           room_number: string
         }
         Insert: {
+          contact_number?: string | null
           created_at?: string | null
           email: string
           hostel: string
@@ -76,6 +78,7 @@ export type Database = {
           room_number: string
         }
         Update: {
+          contact_number?: string | null
           created_at?: string | null
           email?: string
           hostel?: string

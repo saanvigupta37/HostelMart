@@ -46,6 +46,15 @@ const Auth = () => {
   });
 
   useEffect(() => {
+    // Ensure back button always navigates to home page
+    const state = window.history.state;
+    if (!state?.fromAuthSetup) {
+      window.history.replaceState({ fromAuthSetup: true }, '', '/');
+      window.history.pushState(null, '', '/auth');
+    }
+  }, []);
+
+  useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => {
       setSession(session);
       if (session) {

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import Navbar from "@/components/Navbar";
@@ -77,12 +77,12 @@ const Index = () => {
               </p>
               <div className="flex flex-col gap-4 sm:flex-row sm:justify-center">
                 <Button size="lg" asChild>
-                  <a href="/auth" className="gap-2">
+                  <Link to="/auth" className="gap-2">
                     Get Started <ArrowRight className="h-4 w-4" />
-                  </a>
+                  </Link>
                 </Button>
                 <Button size="lg" variant="outline" asChild>
-                  <a href="/auth">Browse Items</a>
+                  <Link to="/auth">Browse Items</Link>
                 </Button>
               </div>
             </div>
@@ -155,7 +155,7 @@ const Index = () => {
               </div>
               <div className="mt-8 text-center">
                 <Button asChild>
-                  <a href="/auth">Sign up to view all items</a>
+                  <Link to="/auth">Sign up to view all items</Link>
                 </Button>
               </div>
             </div>

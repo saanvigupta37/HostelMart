@@ -75,6 +75,11 @@ const Navbar = ({ user }: NavbarProps) => {
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end">
                     <DropdownMenuItem asChild>
+                      <Link to="/profile" className="cursor-pointer">
+                        My Profile
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
                       <Link to="/my-listings" className="cursor-pointer">
                         My Listings
                       </Link>

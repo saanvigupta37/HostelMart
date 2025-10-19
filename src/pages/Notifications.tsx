@@ -9,7 +9,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { formatDistanceToNow } from "date-fns";
-import { ShoppingBag, User, Mail } from "lucide-react";
+import { ShoppingBag, User, Mail, Phone } from "lucide-react";
 
 const Notifications = () => {
   const navigate = useNavigate();
@@ -62,7 +62,8 @@ const Notifications = () => {
           name,
           email,
           hostel,
-          room_number
+          room_number,
+          contact_number
         )
       `
       )
@@ -184,6 +185,14 @@ const Notifications = () => {
                           {request.buyer?.email}
                         </p>
                       </div>
+                      {request.buyer?.contact_number && (
+                        <div className="flex items-start gap-2">
+                          <Phone className="mt-1 h-4 w-4 text-muted-foreground" />
+                          <p className="text-sm text-muted-foreground">
+                            {request.buyer?.contact_number}
+                          </p>
+                        </div>
+                      )}
                       {request.message && (
                         <div className="rounded-lg bg-muted p-3">
                           <p className="text-sm">{request.message}</p>

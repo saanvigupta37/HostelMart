@@ -17,6 +17,7 @@ const signupSchema = z.object({
   password: z.string().min(6, "Password must be at least 6 characters"),
   hostel: z.string().trim().min(1, "Hostel is required").max(100),
   roomNumber: z.string().trim().min(1, "Room number is required").max(20),
+  contactNumber: z.string().trim().max(20, "Contact number must be less than 20 characters").optional(),
 });
 
 const loginSchema = z.object({
@@ -36,6 +37,7 @@ const Auth = () => {
     password: "",
     hostel: "",
     roomNumber: "",
+    contactNumber: "",
   });
 
   const [loginData, setLoginData] = useState({
@@ -79,6 +81,7 @@ const Auth = () => {
             name: validated.name,
             hostel: validated.hostel,
             room_number: validated.roomNumber,
+            contact_number: validated.contactNumber || "",
           },
         },
       });
@@ -275,6 +278,21 @@ const Auth = () => {
                       })
                     }
                     required
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="signup-contact">Contact Number (Optional)</Label>
+                  <Input
+                    id="signup-contact"
+                    type="tel"
+                    placeholder="e.g., +91 98765 43210"
+                    value={signupData.contactNumber}
+                    onChange={(e) =>
+                      setSignupData({
+                        ...signupData,
+                        contactNumber: e.target.value,
+                      })
+                    }
                   />
                 </div>
                 <Button type="submit" className="w-full" disabled={loading}>

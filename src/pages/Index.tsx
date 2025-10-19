@@ -82,7 +82,7 @@ const Index = () => {
                   </a>
                 </Button>
                 <Button size="lg" variant="outline" asChild>
-                  <a href="/browse">Browse Items</a>
+                  <a href="/auth">Browse Items</a>
                 </Button>
               </div>
             </div>

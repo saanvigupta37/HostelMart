@@ -10,6 +10,7 @@ import { useToast } from "@/hooks/use-toast";
 import { ShoppingBag } from "lucide-react";
 import { Session } from "@supabase/supabase-js";
 import { z } from "zod";
+import bannerImage from "@/assets/hostelmart-banner.png";
 
 const signupSchema = z.object({
   name: z.string().trim().min(1, "Name is required").max(100),
@@ -170,8 +171,18 @@ const Auth = () => {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-b from-primary/10 to-background p-4">
-      <Card className="w-full max-w-md">
+    <div className="relative flex min-h-screen items-center justify-center p-4 overflow-hidden">
+      {/* Full page background image */}
+      <div className="absolute inset-0">
+        <img 
+          src={bannerImage} 
+          alt="HostelMart Community" 
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-background/30" />
+      </div>
+      
+      <Card className="w-full max-w-md relative z-10 shadow-2xl">
         <CardHeader className="text-center">
           <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
             <ShoppingBag className="h-6 w-6 text-primary" />
